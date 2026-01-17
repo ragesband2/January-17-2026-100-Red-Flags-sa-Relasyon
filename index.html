@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Red Flags sa Relasyon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #c0392b;
+            --accent-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            padding: 20px 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            margin-bottom: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-header {
+            padding: 15px 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-icon {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .red-flag-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .red-flag-item:last-child {
+            border-bottom: none;
+        }
+
+        .red-flag-item:hover {
+            background-color: #f8f9fa;
+            padding-left: 25px;
+        }
+
+        .red-flag-number {
+            font-weight: bold;
+            margin-right: 15px;
+            color: var(--primary-color);
+            min-width: 30px;
+        }
+
+        .red-flag-text {
+            flex-grow: 1;
+        }
+
+        .red-flag-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-left: 15px;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .red-flag-item:hover .red-flag-image {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 20px 5px var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .voice-selector {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Category Colors */
+        .komunikasyon { background-color: var(--primary-color); }
+        .pagtitiwala { background-color: #9b59b6; }
+        .paggalang { background-color: #3498db; }
+        .kontrol { background-color: #e67e22; }
+        .kalusugan-emosyon { background-color: #1abc9c; }
+        .komitment { background-color: #f39c12; }
+        .kalusugan-pisikal { background-color: #e74c3c; }
+        .digital { background-color: #34495e; }
+        .pamilya { background-color: #16a085; }
+        .pera { background-color: #27ae60; }
+        .bahay { background-color: #2980b9; }
+        .iba-pa { background-color: #8e44ad; }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+
+        .custom-toast {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .custom-toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>100 Red Flags sa Relasyon</h1>
+            <p>Ang mga babala na dapat bantayan sa isang relasyon. I-click ang bawat item para makinig sa paglalarawan sa Tagalog.</p>
+        </div>
+
+        <!-- Komunikasyon at Pagtatalo -->
+        <div class="category-card">
+            <div class="category-header komunikasyon">
+                <div class="category-icon"><i class="fas fa-comments"></i></div>
+                <div>Komunikasyon at Pagtatalo</div>
+            </div>
+            <div class="red-flag-item" data-text="Pagpigil sa pakikipag-usap: Tumatalimak o tumutol na magsalita.">
+                <div class="red-flag-number">1</div>
+                <div class="red-flag-text">Pagpigil sa pakikipag-usap: Tumatalimak o tumutol na magsalita.</div>
+                <img src="https://picsum.photos/seed/communication1/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Gaslighting: Pagpapanggap ng katinuan (halimbawa: 'Ikaw ang may sakit sa ulo,' 'Hindi nangyari iyan').">
+                <div class="red-flag-number">2</div>
+                <div class="red-flag-text">Gaslighting: Pagpapanggap ng katinuan (halimbawa: "Ikaw ang may sakit sa ulo," "Hindi nangyari iyan").</div>
+                <img src="https://picsum.photos/seed/gaslighting2/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Patuloy na pagpuna: Patuloy na pinupuna ang mga kahinaan, hindi nagbibigay ng parangal sa iyong lakas.">
+                <div class="red-flag-number">3</div>
+                <div class="red-flag-text">Patuloy na pagpuna: Patuloy na pinupuna ang mga kahinaan, hindi nagbibigay ng parangal sa iyong lakas.</div>
+                <img src="https://picsum.photos/seed/criticism3/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggamit ng depensa: Hindi kailanman tumatanggap ng responsibilidad; laging dinadala ang kasalanan sa iba.">
+                <div class="red-flag-number">4</div>
+                <div class="red-flag-text">Paggamit ng depensa: Hindi kailanman tumatanggap ng responsibilidad; laging dinadala ang kasalanan sa iba.</div>
+                <img src="https://picsum.photos/seed/defense4/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kontemptu: Panlilibak, panlalait, pag-irapan, pagtawag ng masamang pangalan.">
+                <div class="red-flag-number">5</div>
+                <div class="red-flag-text">Kontemptu: Panlilibak, panlalait, pag-irapan, pagtawag ng masamang pangalan.</div>
+                <img src="https://picsum.photos/seed/contempt5/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pag-iwas: Tinatanggihan ang pagtalakay ng mahahalagang bagay o damdamin.">
+                <div class="red-flag-number">6</div>
+                <div class="red-flag-text">Pag-iwas: Tinatanggihan ang pagtalakay ng mahahalagang bagay o damdamin.</div>
+                <img src="https://picsum.photos/seed/avoidance6/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pag-yell o pag-intimidate: Gumagamit ng boses o galit para dominahin ka.">
+                <div class="red-flag-number">7</div>
+                <div class="red-flag-text">Pag-yell o pag-intimidate: Gumagamit ng boses o galit para dominahin ka.</div>
+                <img src="https://picsum.photos/seed/yelling7/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Passive-aggressive: Sarkastikong komento, tahimik na pagtrato, backhanded compliment.">
+                <div class="red-flag-number">8</div>
+                <div class="red-flag-text">Passive-aggressive: Sarkastikong komento, tahimik na pagtrato, backhanded compliment.</div>
+                <img src="https://picsum.photos/seed/passive8/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Mga kasinungalingan/omissions: Sinadyang manloloko o ipagtatago ang impormasyon.">
+                <div class="red-flag-number">9</div>
+                <div class="red-flag-text">Mga kasinungalingan/omissions: Sinadyang manloloko o ipagtatago ang impormasyon.</div>
+                <img src="https://picsum.photos/seed/lying9/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Hindi kayang magpasalamat nang tapat: Nagbibigay ng dahilan imbes na tunay na panghihinayang.">
+                <div class="red-flag-number">10</div>
+                <div class="red-flag-text">Hindi kayang magpasalamat nang tapat: Nagbibigay ng dahilan imbes na tunay na panghihinayang.</div>
+                <img src="https://picsum.photos/seed/apology10/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Pagtitiwala at Katapatan -->
+        <div class="category-card">
+            <div class="category-header pagtitiwala">
+                <div class="category-icon"><i class="fas fa-heart-broken"></i></div>
+                <div>Pagtitiwala at Katapatan</div>
+            </div>
+            <div class="red-flag-item" data-text="Mga lihim: Itinatago ang mga kaibigan, gawain, o pinansyal na sitwasyon.">
+                <div class="red-flag-number">11</div>
+                <div class="red-flag-text">Mga lihim: Itinatago ang mga kaibigan, gawain, o pinansyal na sitwasyon.</div>
+                <img src="https://picsum.photos/seed/secrets11/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Panlilingkod (emotional/physical): Sumusunod sa kasunduan tungkol sa eksklusibidad.">
+                <div class="red-flag-number">12</div>
+                <div class="red-flag-text">Panlilingkod (emotional/physical): Sumusunod sa kasunduan tungkol sa eksklusibidad.</div>
+                <img src="https://picsum.photos/seed/cheating12/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pangamba walang basehan: Akusasyon nang walang ebidensiya, hinihingi ng access sa iyong telepono/sosyal medya.">
+                <div class="red-flag-number">13</div>
+                <div class="red-flag-text">Pangamba walang basehan: Akusasyon nang walang ebidensiya, hinihingi ng access sa iyong telepono/sosyal medya.</div>
+                <img src="https://picsum.photos/seed/jealousy13/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paghahanap sa iyong telepono/email nang walang pahintulot: Paglabag sa privacy.">
+                <div class="red-flag-number">14</div>
+                <div class="red-flag-text">Paghahanap sa iyong telepono/email nang walang pahintulot: Paglabag sa privacy.</div>
+                <img src="https://picsum.photos/seed/privacy14/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Patuloy na pagkasira ng mga pangako: 'Magbabago ako' pero walang pagbabago.">
+                <div class="red-flag-number">15</div>
+                <div class="red-flag-text">Patuloy na pagkasira ng mga pangako: "Magbabago ako" pero walang pagbabago.</div>
+                <img src="https://picsum.photos/seed/promises15/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pinansiyal na panlilihis: Nakatago ang utang, hiwalay na account, pinipilit kang bayaran ang kanilang mga bill.">
+                <div class="red-flag-number">16</div>
+                <div class="red-flag-text">Pinansiyal na panlilihis: Nakatago ang utang, hiwalay na account, pinipilit kang bayaran ang kanilang mga bill.</div>
+                <img src="https://picsum.photos/seed/financial16/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kasinungalingan: Ang kuwento ay hindi sumasabay; hindi mapagkakatiwalaan sa mga pangako.">
+                <div class="red-flag-number">17</div>
+                <div class="red-flag-text">Kasinungalingan: Ang kuwento ay hindi sumasabay; hindi mapagkakatiwalaan sa mga pangako.</div>
+                <img src="https://picsum.photos/seed/dishonesty17/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pag-uusap tungkol sa iyo nang negatibo: Ibinalita ang mga detalye sa iyong buhay sa iba nang masama.">
+                <div class="red-flag-number">18</div>
+                <div class="red-flag-text">Pag-uusap tungkol sa iyo nang negatibo: Ibinalita ang mga detalye sa iyong buhay sa iba nang masama.</div>
+                <img src="https://picsum.photos/seed/gossip18/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Paggalang at mga Hangganan -->
+        <div class="category-card">
+            <div class="category-header paggalang">
+                <div class="category-icon"><i class="fas fa-balance-scale"></i></div>
+                <div>Paggalang at mga Hangganan</div>
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw ng iyong damdamin: 'Ikaw ay masyadong sensitibo,' 'Humingi ka lang ng atensyon.'">
+                <div class="red-flag-number">19</div>
+                <div class="red-flag-text">Paggalaw ng iyong damdamin: "Ikaw ay masyadong sensitibo," "Humingi ka lang ng atensyon."</div>
+                <img src="https://picsum.photos/seed/emotions19/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw ng iyong mga pangangailangan: Palagi nilang pinoprioritisahan ang kanilang sarili nang walang kompromiso.">
+                <div class="red-flag-number">20</div>
+                <div class="red-flag-text">Paggalaw ng iyong mga pangangailangan: Palagi nilang pinoprioritisahan ang kanilang sarili nang walang kompromiso.</div>
+                <img src="https://picsum.photos/seed/needs20/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Panglilibak sa iyong interes/hobbies: Walang paggalang sa mga bagay na mahalaga sa iyo.">
+                <div class="red-flag-number">21</div>
+                <div class="red-flag-text">Panglilibak sa iyong interes/hobbies: Walang paggalang sa mga bagay na mahalaga sa iyo.</div>
+                <img src="https://picsum.photos/seed/hobbies21/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagpilit sa iyong sekswalidad: Ginagamit ang pagkabigo, pagpilit, hindi pansin sa 'hindi'.">
+                <div class="red-flag-number">22</div>
+                <div class="red-flag-text">Pagpilit sa iyong sekswalidad: Ginagamit ang pagkabigo, pagpilit, hindi pansin sa "hindi".</div>
+                <img src="https://picsum.photos/seed/sexual22/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw ng iyong oras: Palagi na huli, bumabawi ng plano sa huling minuto.">
+                <div class="red-flag-number">23</div>
+                <div class="red-flag-text">Paggalaw ng iyong oras: Palagi na huli, bumabawi ng plano sa huling minuto.</div>
+                <img src="https://picsum.photos/seed/time23/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagtalk mo habang ikaw ay nagsasalita: Hindi nakikinig, palagi na humaharang.">
+                <div class="red-flag-number">24</div>
+                <div class="red-flag-text">Pagtalk mo habang ikaw ay nagsasalita: Hindi nakikinig, palagi na humaharang.</div>
+                <img src="https://picsum.photos/seed/interrupt24/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paglilibak sa publiko: Pagtataksil o pagpapatumba sa iyo sa harap ng iba.">
+                <div class="red-flag-number">25</div>
+                <div class="red-flag-text">Paglilibak sa publiko: Pagtataksil o pagpapatumba sa iyo sa harap ng iba.</div>
+                <img src="https://picsum.photos/seed/public25/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw ng iyong opinyon: 'Ang iyong mga ideya ay hindi mahalaga.'">
+                <div class="red-flag-number">26</div>
+                <div class="red-flag-text">Paggalaw ng iyong opinyon: "Ang iyong mga ideya ay hindi mahalaga."</div>
+                <img src="https://picsum.photos/seed/opinion26/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw ng iyong oras: Hindi nakikinig, palagi na humaharang.">
+                <div class="red-flag-number">27</div>
+                <div class="red-flag-text">Paggalaw ng iyong oras: Hindi nakikinig, palagi na humaharang.</div>
+                <img src="https://picsum.photos/seed/time27/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Walang pahintulot na pisikal na kontak: Hindi tinatanggap ng consent ang pisikal na kontak.">
+                <div class="red-flag-number">28</div>
+                <div class="red-flag-text">Walang pahintulot na pisikal na kontak: Hindi tinatanggap ng consent ang pisikal na kontak.</div>
+                <img src="https://picsum.photos/seed/consent28/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Kontrol at Manipulasyon -->
+        <div class="category-card">
+            <div class="category-header kontrol">
+                <div class="category-icon"><i class="fas fa-lock"></i></div>
+                <div>Kontrol at Manipulasyon</div>
+            </div>
+            <div class="red-flag-item" data-text="Paghihiwalay: Pinipigilan ka na makipag-ugnayan sa mga kaibigan/family, inililipat ka palabas ng suporta.">
+                <div class="red-flag-number">29</div>
+                <div class="red-flag-text">Paghihiwalay: Pinipigilan ka na makipag-ugnayan sa mga kaibigan/family, inililipat ka palabas ng suporta.</div>
+                <img src="https://picsum.photos/seed/isolation29/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagmomonitor ng iyong mga gawain: Hinihingi ng patuloy na update sa iyong kinaroroonan.">
+                <div class="red-flag-number">30</div>
+                <div class="red-flag-text">Pagmomonitor ng iyong mga gawain: Hinihingi ng patuloy na update sa iyong kinaroroonan.</div>
+                <img src="https://picsum.photos/seed/monitor30/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagtakda ng iyong itsura: Pumupuna sa iyong damit, timbang, istilo ng buhok.">
+                <div class="red-flag-number">31</div>
+                <div class="red-flag-text">Pagtakda ng iyong itsura: Pumupuna sa iyong damit, timbang, istilo ng buhok.</div>
+                <img src="https://picsum.photos/seed/appearance31/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagkontrol sa pera: Kinukuha ang iyong pera, limitado ang access dito.">
+                <div class="red-flag-number">32</div>
+                <div class="red-flag-text">Pagkontrol sa pera: Kinukuha ang iyong pera, limitado ang access dito.</div>
+                <img src="https://picsum.photos/seed/money32/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Mga pagbabanta: Malinaw o malapit na pagbabanta ng pinsala (sa iyo, sa kanilang sarili, sa ari).">
+                <div class="red-flag-number">33</div>
+                <div class="red-flag-text">Mga pagbabanta: Malinaw o malapit na pagbabanta ng pinsala (sa iyo, sa kanilang sarili, sa ari).</div>
+                <img src="https://picsum.photos/seed/threats33/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagkakagambala ng kabutihan: Matinding pagpapuri/ngayon ng regalo upang ma-manipula.">
+                <div class="red-flag-number">34</div>
+                <div class="red-flag-text">Pagkakagambala ng kabutihan: Matinding pagpapuri/ngayon ng regalo upang ma-manipula.</div>
+                <img src="https://picsum.photos/seed/lovebomb34/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Ultimatum: 'Gawin mo ito o iiwan kita/ibab breakup kita.'">
+                <div class="red-flag-number">35</div>
+                <div class="red-flag-text">Ultimatum: "Gawin mo ito o iiwan kita/ibab breakup kita."</div>
+                <img src="https://picsum.photos/seed/ultimatum35/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagwasak: Pagpapababa ng iyong mga layunin, relasyon, o oportunidad.">
+                <div class="red-flag-number">36</div>
+                <div class="red-flag-text">Pagwasak: Pagpapababa ng iyong mga layunin, relasyon, o oportunidad.</div>
+                <img src="https://picsum.photos/seed/sabotage36/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Kalusugan Pang-emosyon at Pagkah mature -->
+        <div class="category-card">
+            <div class="category-header kalusugan-emosyon">
+                <div class="category-icon"><i class="fas fa-sad-tear"></i></div>
+                <div>Kalusugan Pang-emosyon at Pagkah mature</div>
+            </div>
+            <div class="red-flag-item" data-text="Paglalagay ng kasalanan sa iba: Walang responsibilidad sa kanilang mga aksyon/konsekwensiya.">
+                <div class="red-flag-number">37</div>
+                <div class="red-flag-text">Paglalagay ng kasalanan sa iba: Walang responsibilidad sa kanilang mga aksyon/konsekwensiya.</div>
+                <img src="https://picsum.photos/seed/blame37/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Di-resolbong nakaraang trauma: Ginagamit ang nakaraang pagdurusa bilang dahilan para sa kasalukuyang mapangahas na pag-uugali.">
+                <div class="red-flag-number">38</div>
+                <div class="red-flag-text">Di-resolbong nakaraang trauma: Ginagamit ang nakaraang pagdurusa bilang dahilan para sa kasalukuyang mapangahas na pag-uugali.</div>
+                <img src="https://picsum.photos/seed/trauma38/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Mga problema sa adiksiyon (hindi naipag-aalaga): Paggamit ng alak/droga na malaki ang impluwensya sa relasyon.">
+                <div class="red-flag-number">39</div>
+                <div class="red-flag-text">Mga problema sa adiksiyon (hindi naipag-aalaga): Paggamit ng alak/droga na malaki ang impluwensya sa relasyon.</div>
+                <img src="https://picsum.photos/seed/addiction39/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Mga katangian ng narcissismo: Kasing-dami, kulang ng empatiya, nangangailangan ng patuloy na pagpaparangal.">
+                <div class="red-flag-number">40</div>
+                <div class="red-flag-text">Mga katangian ng narcissismo: Kasing-dami, kulang ng empatiya, nangangailangan ng patuloy na pagpaparangal.</div>
+                <img src="https://picsum.photos/seed/narcissism40/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Emosyonal na volatilidad: Ekstremong pagbabago ng mood; paglalakad sa mga itim na itlog.">
+                <div class="red-flag-number">41</div>
+                <div class="red-flag-text">Emosyonal na volatilidad: Ekstremong pagbabago ng mood; paglalakad sa mga itim na itlog.</div>
+                <img src="https://picsum.photos/seed/mood41/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paglalaro ng biktima: Palagi na nagpapakita na sila ang nasaktan.">
+                <div class="red-flag-number">42</div>
+                <div class="red-flag-text">Paglalaro ng biktima: Palagi na nagpapakita na sila ang nasaktan.</div>
+                <img src="https://picsum.photos/seed/victim42/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kulang ng empatiya: Hindi kayang maunawaan o mag-alala sa iyong damdamin/perspektiba.">
+                <div class="red-flag-number">43</div>
+                <div class="red-flag-text">Kulang ng empatiya: Hindi kayang maunawaan o mag-alala sa iyong damdamin/perspektiba.</div>
+                <img src="https://picsum.photos/seed/empathy43/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kulang ng k mature: Batang-on na pag-uugali, hindi kayang gampanan ang mga responsibilidad ng matanda.">
+                <div class="red-flag-number">44</div>
+                <div class="red-flag-text">Kulang ng k mature: Batang-on na pag-uugali, hindi kayang gampanan ang mga responsibilidad ng matanda.</div>
+                <img src="https://picsum.photos/seed/immature44/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Patuloy na negatibong/negatibong pag-iisip: Patuloy na reklamo, pagpapagod ng enerhiya.">
+                <div class="red-flag-number">45</div>
+                <div class="red-flag-text">Patuloy na negatibong/negatibong pag-iisip: Patuloy na reklamo, pagpapagod ng enerhiya.</div>
+                <img src="https://picsum.photos/seed/negative45/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Hindi kayang tanggapin ang konstruktibong puna: Pagtugon ng depensa imbis na pag-unlad.">
+                <div class="red-flag-number">46</div>
+                <div class="red-flag-text">Hindi kayang tanggapin ang konstruktibong puna: Pagtugon ng depensa imbis na pag-unlad.</div>
+                <img src="https://picsum.photos/seed/criticism46/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Komitment at Hinaharap -->
+        <div class="category-card">
+            <div class="category-header komitment">
+                <div class="category-icon"><i class="fas fa-heart"></i></div>
+                <div>Komitment at Hinaharap</div>
+            </div>
+            <div class="red-flag-item" data-text="Pag-iwas sa label/tungkol sa hinaharap: Maliwanag na sagot kapag tinanong tungkol sa komitment.">
+                <div class="red-flag-number">47</div>
+                <div class="red-flag-text">Pag-iwas sa label/tungkol sa hinaharap: Maliwanag na sagot kapag tinanong tungkol sa komitment.</div>
+                <img src="https://picsum.photos/seed/commitment47/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagpapanatili ng mga opsyon: Pakikipag-flirt sa iba o pagpapanatili ng mga plano sa backup.">
+                <div class="red-flag-number">48</div>
+                <div class="red-flag-text">Pagpapanatili ng mga opsyon: Pakikipag-flirt sa iba o pagpapanatili ng mga plano sa backup.</div>
+                <img src="https://picsum.photos/seed/options48/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagiging trabaho/mga kaibigan laban sa iyo (palagi): Walang pagsisikap na balansehan.">
+                <div class="red-flag-number">49</div>
+                <div class="red-flag-text">Pagiging trabaho/mga kaibigan laban sa iyo (palagi): Walang pagsisikap na balansehan.</div>
+                <img src="https://picsum.photos/seed/priority49/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Tumutol na makipag-ugnayan sa iyong pamilya/mga kaibigan: Pagkaantala ng integrasyon sa iyong buhay.">
+                <div class="red-flag-number">50</div>
+                <div class="red-flag-text">Tumutol na makipag-ugnayan sa iyong pamilya/mga kaibigan: Pagkaantala ng integrasyon sa iyong buhay.</div>
+                <img src="https://picsum.photos/seed/integration50/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pag-uusap tungkol sa paghihiwalay sa panahon ng pagtatalo: Pagbabanta na maghihiwalay sa impulsibo.">
+                <div class="red-flag-number">51</div>
+                <div class="red-flag-text">Pag-uusap tungkol sa paghihiwalay sa panahon ng pagtatalo: Pagbabanta na maghihiwalay sa impulsibo.</div>
+                <img src="https://picsum.photos/seed/breakup51/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Hindi nag-iinvest sa mga karaniwang layunin: Indiferente tungkol sa pagbuo ng buhay nang sama-sama.">
+                <div class="red-flag-number">52</div>
+                <div class="red-flag-text">Hindi nag-iinvest sa mga karaniwang layunin: Indiferente tungkol sa pagbuo ng buhay nang sama-sama.</div>
+                <img src="https://picsum.photos/seed/goals52/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Nasa nakaraan pa rin: Patuloy na ihahambing ka sa mga ex o nananatiling nakas centrado sa mga pagkakamali sa nakaraan.">
+                <div class="red-flag-number">53</div>
+                <div class="red-flag-text">Nasa nakaraan pa rin: Patuloy na ihahambing ka sa mga ex o nananatiling nakas centrado sa mga pagkakamali sa nakaraan.</div>
+                <img src="https://picsum.photos/seed/past53/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Kalusugan Pang-isip at Pisikal -->
+        <div class="category-card">
+            <div class="category-header kalusugan-pisikal">
+                <div class="category-icon"><i class="fas fa-brain"></i></div>
+                <div>Kalusugan Pang-isip at Pisikal</div>
+            </div>
+            <div class="red-flag-item" data-text="Verbal abuse: Insulto, paghihina, paglalata.">
+                <div class="red-flag-number">54</div>
+                <div class="red-flag-text">Verbal abuse: Insulto, paghihina, paglalata.</div>
+                <img src="https://picsum.photos/seed/verbal54/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pisikal na agresyon: Pagpuslit, pagtulak, pagpalo (kahit 'nakakatawa' kung hindi tinanggap).">
+                <div class="red-flag-number">55</div>
+                <div class="red-flag-text">Pisikal na agresyon: Pagpuslit, pagtulak, pagpalo (kahit "nakakatawa" kung hindi tinanggap).</div>
+                <img src="https://picsum.photos/seed/physical55/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Mga pagbabanta ng pagpapakamatay sa sarili: Ginagamit bilang kasangkapan sa manipulasyon.">
+                <div class="red-flag-number">56</div>
+                <div class="red-flag-text">Mga pagbabanta ng pagpapakamatay sa sarili: Ginagamit bilang kasangkapan sa manipulasyon.</div>
+                <img src="https://picsum.photos/seed/suicide56/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagpipigil ng pagmamahal bilang parusa: Tahimik na pagtrato o pagiging malamig.">
+                <div class="red-flag-number">57</div>
+                <div class="red-flag-text">Pagpipigil ng pagmamahal bilang parusa: Tahimik na pagtrato o pagiging malamig.</div>
+                <img src="https://picsum.photos/seed/withholding57/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Ekstremong pangamba: Akusasyon ka ng paglilingkod nang walang basehan, paghanap sa iyong telepono nang obseso.">
+                <div class="red-flag-number">58</div>
+                <div class="red-flag-text">Ekstremong pangamba: Akusasyon ka ng paglilingkod nang walang basehan, paghanap sa iyong telepono nang obseso.</div>
+                <img src="https://picsum.photos/seed/extreme58/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paranoia: Akusasyon ka ng mga bagay na walang basehan.">
+                <div class="red-flag-number">59</div>
+                <div class="red-flag-text">Paranoia: Akusasyon ka ng mga bagay na walang basehan.</div>
+                <img src="https://picsum.photos/seed/paranoia59/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pag-iho ng galit: Ibabalik ang mga lumang pagtatalo upang masaktan ka.">
+                <div class="red-flag-number">60</div>
+                <div class="red-flag-text">Pag-iho ng galit: Ibabalik ang mga lumang pagtatalo upang masaktan ka.</div>
+                <img src="https://picsum.photos/seed/anger60/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Digital at Sosyal Medya -->
+        <div class="category-card">
+            <div class="category-header digital">
+                <div class="category-icon"><i class="fas fa-laptop"></i></div>
+                <div>Digital at Sosyal Medya</div>
+            </div>
+            <div class="red-flag-item" data-text="Hinihingi ng password/access: Kontrolling ang iyong presensya online.">
+                <div class="red-flag-number">61</div>
+                <div class="red-flag-text">Hinihingi ng password/access: Kontrolling ang iyong presensya online.</div>
+                <img src="https://picsum.photos/seed/password61/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pag-post tungkol sa iyo nang negatibo online: Vent sa publiko imbis na talakayin nang pribado.">
+                <div class="red-flag-number">62</div>
+                <div class="red-flag-text">Pag-post tungkol sa iyo nang negatibo online: Vent sa publiko imbis na talakayin nang pribado.</div>
+                <img src="https://picsum.photos/seed/online62/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pakikipag-flirt/o hindi wastong kontaktong online: Sa mga ex o estranyo.">
+                <div class="red-flag-number">63</div>
+                <div class="red-flag-text">Pakikipag-flirt/o hindi wastong kontaktong online: Sa mga ex o estranyo.</div>
+                <img src="https://picsum.photos/seed/flirting63/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Pagtanggal ng mensahe/kasaysayan: Itinatakip ang mga landas ng komunikasyon.">
+                <div class="red-flag-number">64</div>
+                <div class="red-flag-text">Pagtanggal ng mensahe/kasaysayan: Itinatakip ang mga landas ng komunikasyon.</div>
+                <img src="https://picsum.photos/seed/deleting64/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Tag ng iyong larawan/o pag-post tungkol sa iyo nang walang pahintulot: Lalo na kung negatibo.">
+                <div class="red-flag-number">65</div>
+                <div class="red-flag-text">Tag ng iyong larawan/o pag-post tungkol sa iyo nang walang pahintulot: Lalo na kung negatibo.</div>
+                <img src="https://picsum.photos/seed/photos65/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paghahambing sa iyo sa iba online: Publiko o pribado.">
+                <div class="red-flag-number">66</div>
+                <div class="red-flag-text">Paghahambing sa iyo sa iba online: Publiko o pribado.</div>
+                <img src="https://picsum.photos/seed/comparing66/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Pamilya at mga Kaibigan -->
+        <div class="category-card">
+            <div class="category-header pamilya">
+                <div class="category-icon"><i class="fas fa-users"></i></div>
+                <div>Pamilya at mga Kaibigan</div>
+            </div>
+            <div class="red-flag-item" data-text="Paglilibak sa iyong mga mahal sa buhay: Tinatangka mong ihiwalay ka sa iyong pamilya/mga kaibigan.">
+                <div class="red-flag-number">67</div>
+                <div class="red-flag-text">Paglilibak sa iyong mga mahal sa buhay: Tinatangka mong ihiwalay ka sa iyong pamilya/mga kaibigan.</div>
+                <img src="https://picsum.photos/seed/criticizing67/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggawa sa iyo na pumili ng panig: Sa pagitan nila at ng iyong pamilya/mga kaibigan.">
+                <div class="red-flag-number">68</div>
+                <div class="red-flag-text">Paggawa sa iyo na pumili ng panig: Sa pagitan nila at ng iyong pamilya/mga kaibigan.</div>
+                <img src="https://picsum.photos/seed/choosing68/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Walang paggalang sa iyong pamilya/mga kaibigan: Masama o walang pagmamalasakit sa mga tao na mahalaga sa iyo.">
+                <div class="red-flag-number">69</div>
+                <div class="red-flag-text">Walang paggalang sa iyong pamilya/mga kaibigan: Masama o walang pagmamalasakit sa mga tao na mahalaga sa iyo.</div>
+                <img src="https://picsum.photos/seed/disrespect69/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Hindi nakakasundo sa iyong mga anak (kung naaapektuhan): Walang pagmamalasakit o masama sa iyong mga anak.">
+                <div class="red-flag-number">70</div>
+                <div class="red-flag-text">Hindi nakakasundo sa iyong mga anak (kung naaapektuhan): Walang pagmamalasakit o masama sa iyong mga anak.</div>
+                <img src="https://picsum.photos/seed/children70/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Pagpapatakbo ng Pera -->
+        <div class="category-card">
+            <div class="category-header pera">
+                <div class="category-icon"><i class="fas fa-money-bill-wave"></i></div>
+                <div>Pagpapatakbo ng Pera</div>
+            </div>
+            <div class="red-flag-item" data-text="Maraming paggastos: Buhay nang higit sa kakayahan, nagkakaroon ng utang.">
+                <div class="red-flag-number">71</div>
+                <div class="red-flag-text">Maraming paggastos: Buhay nang higit sa kakayahan, nagkakaroon ng utang.</div>
+                <img src="https://picsum.photos/seed/spending71/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Tumutol na magbigay ng pantay na kontribusyon: Hindi nagbabayad ng bahagi ng mga bayarin o umaasa na ikaw ang magbayad ng lahat.">
+                <div class="red-flag-number">72</div>
+                <div class="red-flag-text">Tumutol na magbigay ng pantay na kontribusyon: Hindi nagbabayad ng bahagi ng mga bayarin o umaasa na ikaw ang magbayad ng lahat.</div>
+                <img src="https://picsum.photos/seed/contribution72/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggamit ng pera sa mga bisyo (pagsusugal/adiksiyon): Nagkakaroon ng utang sa mga bisyo.">
+                <div class="red-flag-number">73</div>
+                <div class="red-flag-text">Paggamit ng pera sa mga bisyo (pagsusugal/adiksiyon): Nagkakaroon ng utang sa mga bisyo.</div>
+                <img src="https://picsum.photos/seed/vices73/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Itinatakip ang mga pagbili/utang: Sikreto sa pinansyal.">
+                <div class="red-flag-number">74</div>
+                <div class="red-flag-text">Itinatakip ang mga pagbili/utang: Sikreto sa pinansyal.</div>
+                <img src="https://picsum.photos/seed/secrets74/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paupong umuutang nang paulit-ulit na hindi babayaran: Paggamit sa iyong kagandahan.">
+                <div class="red-flag-number">75</div>
+                <div class="red-flag-text">Paupong umuutang nang paulit-ulit na hindi babayaran: Paggamit sa iyong kagandahan.</div>
+                <img src="https://picsum.photos/seed/borrowing75/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Kapag Nakatira Nang Magkasama -->
+        <div class="category-card">
+            <div class="category-header bahay">
+                <div class="category-icon"><i class="fas fa-home"></i></div>
+                <div>Kapag Nakatira Nang Magkasama</div>
+            </div>
+            <div class="red-flag-item" data-text="Hindi gumagawa ng bahagi ng gawaing-bahay: Iniwan ang lahat ng gawain sa iyong likod.">
+                <div class="red-flag-number">76</div>
+                <div class="red-flag-text">Hindi gumagawa ng bahagi ng gawaing-bahay: Iniwan ang lahat ng gawain sa iyong likod.</div>
+                <img src="https://picsum.photos/seed/chores76/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Walang paggalang sa iyong espasyo: Pumasok sa mga kwarto nang walang pagpapaalam, gumagamit ng iyong mga ari nang walang pahintulot.">
+                <div class="red-flag-number">77</div>
+                <div class="red-flag-text">Walang paggalang sa iyong espasyo: Pumasok sa mga kwarto nang walang pagpapaalam, gumagamit ng iyong mga ari nang walang pahintulot.</div>
+                <img src="https://picsum.photos/seed/space77/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kalat at tamad: Lumilikha ng isang hindi kaaya-aya na kapaligiran.">
+                <div class="red-flag-number">78</div>
+                <div class="red-flag-text">Kalat at tamad: Lumilikha ng isang hindi kaaya-aya na kapaligiran.</div>
+                <img src="https://picsum.photos/seed/mess78/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Hindi mapagkakatiwalaan sa mga bayarin/renta: Nagdudulot ng pinansiyal na stress.">
+                <div class="red-flag-number">79</div>
+                <div class="red-flag-text">Hindi mapagkakatiwalaan sa mga bayarin/renta: Nagdudulot ng pinansiyal na stress.</div>
+                <img src="https://picsum.photos/seed/bills79/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <!-- Iba Pang Mahahalagang Bandila -->
+        <div class="category-card">
+            <div class="category-header iba-pa">
+                <div class="category-icon"><i class="fas fa-flag"></i></div>
+                <div>Iba Pang Mahahalagang Bandila</div>
+            </div>
+            <div class="red-flag-item" data-text="Katigasan: Hindi kayang mag-adopt o mag-compromise sa kahit ano.">
+                <div class="red-flag-number">80</div>
+                <div class="red-flag-text">Katigasan: Hindi kayang mag-adopt o mag-compromise sa kahit ano.</div>
+                <img src="https://picsum.photos/seed/stubborn80/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kulang ng ambisyon: Patuloy na apatia tungkol sa paglago o pag-unlad.">
+                <div class="red-flag-number">81</div>
+                <div class="red-flag-text">Kulang ng ambisyon: Patuloy na apatia tungkol sa paglago o pag-unlad.</div>
+                <img src="https://picsum.photos/seed/ambition81/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Iba't ibang halagahang pangunahin: Fundamental na hindi pagkakasundo sa relihiyon, mga anak, estilo ng buhay na hindi maayos.">
+                <div class="red-flag-number">82</div>
+                <div class="red-flag-text">Iba't ibang halagahang pangunahin: Fundamental na hindi pagkakasundo sa relihiyon, mga anak, estilo ng buhay na hindi maayos.</div>
+                <img src="https://picsum.photos/seed/values82/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Sekswal na hindi compatible (hindi nais na suriin): Hindi tinutugunan ang iyong mga pangangailangan o mga kagustuhan.">
+                <div class="red-flag-number">83</div>
+                <div class="red-flag-text">Sekswal na hindi compatible (hindi nais na suriin): Hindi tinutugunan ang iyong mga pangangailahan o mga kagustuhan.</div>
+                <img src="https://picsum.photos/seed/compatible83/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Patuloy na pagiging huli: Paggalaw ng iyong oras.">
+                <div class="red-flag-number">84</div>
+                <div class="red-flag-text">Patuloy na pagiging huli: Paggalaw ng iyong oras.</div>
+                <img src="https://picsum.photos/seed/late84/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Mahinang kalinisan: Pagpapabaya sa pangunahing pag-aalaga ng sarili na nakakaapekto sa relasyon.">
+                <div class="red-flag-number">85</div>
+                <div class="red-flag-text">Mahinang kalinisan: Pagpapabaya sa pangunahing pag-aalaga ng sarili na nakakaapekto sa relasyon.</div>
+                <img src="https://picsum.photos/seed/hygiene85/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Alerdya sa mga hayop/mga anak (kung naaapektuhan): Hindi nais na mag-adjust.">
+                <div class="red-flag-number">86</div>
+                <div class="red-flag-text">Alerdya sa mga hayop/mga anak (kung naaapektuhan): Hindi nais na mag-adjust.</div>
+                <img src="https://picsum.photos/seed/allergy86/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Tumutol na humingi ng tulong: Kapag natuklasan ang mga problema sa relasyon.">
+                <div class="red-flag-number">87</div>
+                <div class="red-flag-text">Tumutol na humingi ng tulong: Kapag natuklasan ang mga problema sa relasyon.</div>
+                <img src="https://picsum.photos/seed/help87/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Ginagamit ang mga anak bilang pawn: Sa mga argumento o kaso ng pag-aalaga (kung naaapektuhan).">
+                <div class="red-flag-number">88</div>
+                <div class="red-flag-text">Ginagamit ang mga anak bilang pawn: Sa mga argumento o kaso ng pag-aalaga (kung naaapektuhan).</div>
+                <img src="https://picsum.photos/seed/pawn88/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kasamaan sa mga hayop: Isang malakas na indikador ng potensyal na karahasan.">
+                <div class="red-flag-number">89</div>
+                <div class="red-flag-text">Kasamaan sa mga hayop: Isang malakas na indikador ng potensyal na karahasan.</div>
+                <img src="https://picsum.photos/seed/animals89/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Masaya sa iyong pagdurusa: Nagkakaroon ng kasiyahan mula sa pagkakaroon ng ikaw na masakit.">
+                <div class="red-flag-number">90</div>
+                <div class="red-flag-text">Masaya sa iyong pagdurusa: Nagkakaroon ng kasiyahan mula sa pagkakaroon ng ikaw na masakit.</div>
+                <img src="https://picsum.photos/seed/suffering90/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Kulang ng personal na pag-unlad: Nanatiling stagnant, tumututol na matuto o mag-improve.">
+                <div class="red-flag-number">91</div>
+                <div class="red-flag-text">Kulang ng personal na pag-unlad: Nanatiling stagnant, tumututol na matuto o mag-improve.</div>
+                <img src="https://picsum.photos/seed/growth91/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Patuloy na procrastination: Nakakaapekto sa mga karaniwang responsibilidad at mapagkakatiwalaan.">
+                <div class="red-flag-number">92</div>
+                <div class="red-flag-text">Patuloy na procrastination: Nakakaapekto sa mga karaniwang responsibilidad at mapagkakatiwalaan.</div>
+                <img src="https://picsum.photos/seed/procrastination92/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Maraming pakikipag-flirt habang nasa relasyon: Paglabag sa hangganan.">
+                <div class="red-flag-number">93</div>
+                <div class="red-flag-text">Maraming pakikipag-flirt habang nasa relasyon: Paglabag sa hangganan.</div>
+                <img src="https://picsum.photos/seed/flirting93/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Hindi kayang igalang ang iyong tagumpay: Poot o pagkagalit imbis na suporta.">
+                <div class="red-flag-number">94</div>
+                <div class="red-flag-text">Hindi kayang igalang ang iyong tagumpay: Poot o pagkagalit imbis na suporta.</div>
+                <img src="https://picsum.photos/seed/success94/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Gumagawa ng mga biro sa iyong gastos: Lalo na sa publiko o tungkol sa mga sensitibong paksa.">
+                <div class="red-flag-number">95</div>
+                <div class="red-flag-text">Gumagawa ng mga biro sa iyong gastos: Lalo na sa publiko o tungkol sa mga sensitibong paksa.</div>
+                <img src="https://picsum.photos/seed/jokes95/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw sa iyong pagkatao: 'Ikaw ay maganda kung ikaw ay gawin mo...'">
+                <div class="red-flag-number">96</div>
+                <div class="red-flag-text">Paggalaw sa iyong pagkatao: "Ikaw ay maganda kung ikaw ay gawin mo..."</div>
+                <img src="https://picsum.photos/seed/personality96/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Ghosting/Hot-cold na pag-uugali: Alternating sa pagitan ng matinding pagmamahal at pag-withdraw.">
+                <div class="red-flag-number">97</div>
+                <div class="red-flag-text">Ghosting/Hot-cold na pag-uugali: Alternating sa pagitan ng matinding pagmamahal at pag-withdraw.</div>
+                <img src="https://picsum.photos/seed/hotcold97/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Love-bombing na sinundan ng devaluasyon: Klasikong siklo ng pang-aabuso.">
+                <div class="red-flag-number">98</div>
+                <div class="red-flag-text">Love-bombing na sinundan ng devaluasyon: Klasikong siklo ng pang-aabuso.</div>
+                <img src="https://picsum.photos/seed/lovebomb98/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Paggalaw ng iyong mga tagumpay: 'Iyan ay hindi isang malaking bagay.'">
+                <div class="red-flag-number">99</div>
+                <div class="red-flag-text">Paggalaw ng iyong mga tagumpay: "Iyan ay hindi isang malaking bagay."</div>
+                <img src="https://picsum.photos/seed/dismiss99/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+            <div class="red-flag-item" data-text="Naramdaman mong napapagod, nahihirapan, o hindi masaya: Ang iyong gut feeling ay madalas ang pinaka-tumpak na senyas.">
+                <div class="red-flag-number">100</div>
+                <div class="red-flag-text">Naramdaman mong napapagod, nahihirapan, o hindi masaya: Ang iyong gut feeling ay madalas ang pinaka-tumpak na senyas.</div>
+                <img src="https://picsum.photos/seed/feeling100/60/60.jpg" alt="Red Flag" class="red-flag-image">
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <h3>Tandaan:</h3>
+            <p>Ang malusog na relasyon ay nakabatay sa <strong>mutwal na paggalang, tiwala, bukas na komunikasyon, suporta, at pagkakapantay-pantay.</strong> Kung palagi kang nararamdaman na hindi pinagagalang, hindi pinakinggan, hindi ligtas, o hindi masaya, mahalaga na i-prioritize ang iyong kalusugan. Humingi ng tulong mula sa mga taong pinagkakatiwalaan mo o sa terapist. Ikaw ay karapat-dapat na maging sa isang relasyon kung saan ikaw ay nararapat na pinahahalagahan at ligtas.</p>
+        </div>
+    </div>
+
+    <div class="voice-selector">
+        <label for="voice-select">Piliin ang Boses:</label>
+        <select id="voice-select" class="form-select">
+            <option value="female">Babae</option>
+            <option value="male">Lalaki</option>
+        </select>
+    </div>
+
+    <div class="toast-container">
+        <div class="custom-toast" id="toast">
+            <div class="toast-icon"><i class="fas fa-volume-up"></i></div>
+            <div class="toast-message">Nagsasalita...</div>
+        </div>
+    </div>
+
+    <div class="loading-spinner" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all red flag items
+            const redFlagItems = document.querySelectorAll('.red-flag-item');
+            const voiceSelect = document.getElementById('voice-select');
+            const toast = document.getElementById('toast');
+            const loading = document.getElementById('loading');
+            
+            // Initialize speech synthesis
+            let voices = [];
+            const synth = window.speechSynthesis;
+            
+            // Function to populate voices
+            function populateVoiceList() {
+                voices = synth.getVoices();
+                
+                // Filter for Tagalog voices if available, otherwise use English
+                const tagalogVoices = voices.filter(voice => voice.lang.includes('tl') || voice.lang.includes('fil'));
+                const englishVoices = voices.filter(voice => voice.lang.includes('en'));
+                
+                // Store voices for male and female
+                window.maleVoice = null;
+                window.femaleVoice = null;
+                
+                // Try to find Tagalog voices first
+                if (tagalogVoices.length > 0) {
+                    window.maleVoice = tagalogVoices.find(voice => voice.name.toLowerCase().includes('male')) || tagalogVoices[0];
+                    window.femaleVoice = tagalogVoices.find(voice => voice.name.toLowerCase().includes('female')) || tagalogVoices[1] || tagalogVoices[0];
+                } else if (englishVoices.length > 0) {
+                    // Fall back to English voices
+                    window.maleVoice = englishVoices.find(voice => voice.name.toLowerCase().includes('male')) || englishVoices[0];
+                    window.femaleVoice = englishVoices.find(voice => voice.name.toLowerCase().includes('female')) || englishVoices[1] || englishVoices[0];
+                }
+            }
+            
+            // Initial population of voices
+            populateVoiceList();
+            
+            // Update voices when they change
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = populateVoiceList;
+            }
+            
+            // Function to show toast notification
+            function showToast(message) {
+                const toastMessage = toast.querySelector('.toast-message');
+                toastMessage.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Function to speak text
+            function speakText(text) {
+                // Cancel any ongoing speech
+                synth.cancel();
+                
+                // Create a new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set the voice based on selection
+                const selectedVoice = voiceSelect.value === 'male' ? window.maleVoice : window.femaleVoice;
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                // Set language to Tagalog if available
+                utterance.lang = 'tl-PH';
+                
+                // Set rate and pitch
+                utterance.rate = 0.9;
+                utterance.pitch = 1.0;
+                
+                // Handle events
+                utterance.onstart = () => {
+                    showToast('Nagsasalita...');
+                };
+                
+                utterance.onend = () => {
+                    showToast('Tapos na.');
+                };
+                
+                utterance.onerror = (event) => {
+                    showToast('May mali: ' + event.error);
+                };
+                
+                // Speak the text
+                synth.speak(utterance);
+            }
+            
+            // Add click event to each red flag item
+            redFlagItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speakText(text);
+                });
+            });
+            
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    synth.cancel();
+                    showToast('Inatras ang pagsasalita.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
